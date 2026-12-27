@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 62 1066 632">
+<defs>
+<pattern id="brick" width="96" height="68" patternUnits="userSpaceOnUse" y="404">
+<rect width="96" height="68" fill="#8a7d86"></rect>
+<rect x="2" y="2" width="92" height="30" rx="4" fill="#e6dac8"></rect>
+<rect x="-46" y="36" width="92" height="30" rx="4" fill="#d3c4b4"></rect>
+<rect x="50" y="36" width="92" height="30" rx="4" fill="#dccfbe"></rect>
+<path d="M6 28h84M54 62h42M0 62h42" stroke="#b3a397" stroke-width="5"></path>
+</pattern>
+<path id="r" d="M203 90h176q84 0 84 84q0 54-42 74l50 102h-94l-42-92h-48v92h-84zM287 152v50h70q22 0 22-25t-22-25z"></path>
+<path id="o" d="M600 82c84 0 132 48 132 138s-48 138-132 138s-132-48-132-138s48-138 132-138z"></path>
+<path id="t" d="M737 90h262v76h-88v184h-86v-184h-88z"></path>
+<path id="w" d="M124 404h80l20 128l26-96h62l26 96l20-128h80l-44 232h-84l-29-98l-29 98h-84z"></path>
+<path id="a" d="M530 404h98l76 232h-88l-10-38h-54l-10 38h-88zM579 474l-15 66h30z"></path>
+<path id="l1" d="M722 404h84v158h100v74h-184z"></path>
+<path id="l2" d="M924 404h84v158h100v74h-184z"></path>
+<g id="all"><use href="#r"></use><use href="#o"></use><use href="#t"></use><use href="#w"></use><use href="#a"></use><use href="#l1"></use><use href="#l2"></use></g>
+<clipPath id="wallclip"><use href="#w"></use><use href="#a" clip-rule="evenodd"></use><use href="#l1"></use><use href="#l2"></use></clipPath>
+<clipPath id="rotclip"><use href="#r" clip-rule="evenodd"></use><use href="#t"></use></clipPath>
+</defs>
+<g transform="translate(-8 14)"><g transform="translate(0 20)" fill="#160c1c" stroke="#160c1c" stroke-width="46" stroke-linejoin="round"><use href="#all"></use></g>
+<use href="#all" fill="#160c1c" stroke="#160c1c" stroke-width="34" stroke-linejoin="round"></use>
+<g>
+<use href="#r" fill="#8fd13a" fill-rule="evenodd"></use><use href="#t" fill="#8fd13a"></use>
+<g clip-path="url(#rotclip)"><path d="M190 80h290v44q-60 22-130 8t-160 22zM730 80h280v40q-70 26-140 10t-140 18z" fill="#d6f56a"></path><path d="M190 300q80-26 150 0t140-8v70h-290zM815 280q50-20 110 4v80h-110z" fill="#4f8a2b"></path>
+<path d="M232 210l20 26l-14 30l24 24M866 190l-18 30l22 26l-14 40M930 96l-10 24l18 20M420 270l18 22l-6 30" fill="none" stroke="#2f5a1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g fill="#8fd13a" stroke="#160c1c" stroke-width="10" paint-order="stroke"><path d="M212 344h26v54a13 13 0 0 1-26 0zM250 344h18v26a9 9 0 0 1-18 0zM398 344h24v34a12 12 0 0 1-24 0zM432 344h18v66a9 9 0 0 1-18 0zM836 344h24v72a12 12 0 0 1-24 0zM872 344h20v32a10 10 0 0 1-20 0zM950 160h22v50a11 11 0 0 1-22 0zM752 160h20v30a10 10 0 0 1-20 0z"></path></g>
+</g>
+<use href="#o" fill="#8fd13a"></use>
+<path d="M600 82c84 0 132 48 132 138q-30-84-132-84t-132 84c0-90 48-138 132-138z" fill="#d6f56a"></path>
+<path d="M478 280q30 78 122 78t122-78q-34 44-122 44t-122-44z" fill="#4f8a2b"></path>
+<ellipse cx="600" cy="222" rx="90" ry="94" fill="#160c1c"></ellipse>
+<ellipse cx="600" cy="226" rx="78" ry="82" fill="#8c1226"></ellipse>
+<ellipse cx="600" cy="262" rx="46" ry="38" fill="#e2434f"></ellipse>
+<path d="M600 232v52" stroke="#8c1226" stroke-width="6" stroke-linecap="round"></path>
+<g fill="#fff3d6" stroke="#160c1c" stroke-width="6" stroke-linejoin="round"><path d="M532 164l36-22l4 50zM572 138l34-6l-10 58zM610 132l32 10l-18 48zM646 146l24 24l-34 26zM530 284l32 24l12-44zM568 312l30 8l4-46zM604 320l32-10l-12-42zM642 306l26-28l-34-10z"></path></g>
+<rect x="100" y="396" width="1030" height="250" fill="url(#brick)" clip-path="url(#wallclip)"></rect>
+<g clip-path="url(#wallclip)"><path d="M100 600h1030v50h-1030z" fill="#160c1c" opacity=".26"></path><path d="M100 404h1030v12h-1030z" fill="#fffaf0"></path>
+<path d="M760 404l14 40l-22 26l20 44l-12 30M1000 636l-16-34l20-22M180 470l20 30l-8 40M650 520l-26 20l10 40" fill="none" stroke="#160c1c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></g>
+</g>
+</svg>

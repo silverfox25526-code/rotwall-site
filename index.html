@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rotwall</title>
+<meta name="description" content="Rotwall is a zombie wall-defense game for phones. Build the wall, arm it, and hold back the horde.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Saira+Stencil+One&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#160c1c;--plum:#2a1b33;--mid:#402b4d;--bone:#f6ecd8;--hot:#ff6a2b;--goo:#a6f03c;--sun:#ffc270}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--plum);color:var(--bone);font:500 20px/1.45 'Saira Condensed','Arial Narrow',sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font:400 clamp(36px,6vw,58px)/1.02 'Saira Stencil One',Impact,sans-serif;text-wrap:balance}h3{font-size:24px;line-height:1.1}
+img,video{display:block;max-width:100%;height:auto}a{color:var(--goo)}
+.in{width:min(1160px,100% - 36px);margin-inline:auto}section{padding:clamp(56px,8vw,104px) 0}
+.lead{font-size:22px;max-width:46ch;margin-top:14px;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:13px;border:0;background:var(--hot);color:#1c0b06;font:700 23px/1 'Saira Condensed',sans-serif;text-decoration:none;box-shadow:inset 0 -5px 0 #0003;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:4px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+.phone{border:9px solid var(--ink);border-radius:38px;overflow:hidden;background:var(--ink);width:min(330px,82vw);position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="home">
+<style>
+.hero{--w:110px;position:relative;min-height:min(92vh,780px);padding:0 0 var(--w);display:grid;align-items:center;overflow:hidden;background:radial-gradient(circle at 72% 62%,#ffc270 0 210px,#ff9d4d 0 340px,#f27a3c 0 500px,#e2583a 0)}
+.hero .sky{position:absolute;left:0;right:0;bottom:var(--w);width:100%;height:300px}
+.hero .wall{position:absolute;left:0;right:0;bottom:0;height:var(--w);background:url(img/brick.svg) 0 14px;border-top:9px solid var(--ink)}.hero .wall::before{content:"";display:block;height:12px;background:#fffaf0}
+.hero .z{position:absolute;width:min(47vw,560px);right:max(2vw,calc(50vw - 600px));bottom:calc(var(--w) - min(47vw,560px)*.126);transform-origin:50% 100%;animation:peek .8s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes peek{from{transform:translateY(34%)}}
+.hero .btn{background:var(--goo);color:#17240a}.hero .in{position:relative;z-index:1;padding:40px 0}.hero h1 img{width:min(46vw,500px);height:auto}.hero p{color:var(--ink);font-size:27px;font-weight:700;line-height:1.15;margin:16px 0 20px;max-width:17em}
+@media(max-width:760px){.hero{--w:92px;min-height:0;align-items:start;background:radial-gradient(circle at 50% 68%,#ffc270 0 150px,#ff9d4d 0 250px,#f27a3c 0 370px,#e2583a 0)}.hero .in{padding:30px 0 min(70vw,330px);text-align:center;display:grid;justify-items:center}.hero h1 img{width:min(82vw,400px)}.hero p{font-size:23px}.hero .z{width:min(84vw,400px);right:auto;left:50%;margin-left:calc(min(84vw,400px)/-2);bottom:calc(var(--w) - min(84vw,400px)*.126)}}
+</style>
+<header class="hero">
+<svg class="sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V190h60v-70l40-26v80h60V40h70v60l34-18v90h80v-46h60v96h390V60h64v66l30-30v84h60V20h80v56h44v90h128v134z" fill="#a83a3f"/><path d="M0 300V230h90v-30h60v44h110v-26h90v36h470v-50h80v36h90v-60h70v50h140v70z" fill="#6b2747"/></svg>
+<div class="wall"></div><img class="z" src="img/zombie.svg" alt="A green zombie gripping and biting the top of the wall" width="1004" height="770">
+<div class="in"><h1><img src="img/logo.svg" alt="Rotwall" width="1066" height="632"></h1><p>One wall stands between the horde and the last town alive. Build it.</p><a class="btn" href="#watch">Watch it hold</a></div>
+</header>
+
+<style>
+#watch .in,#town .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,7vw,90px);align-items:center}
+#watch ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:18px;max-width:46ch}#watch b{display:block;font-size:25px;line-height:1.15;color:var(--goo)}
+.pp{position:absolute;right:10px;top:10px;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:#160c1cd9;color:#fff;font:700 17px 'Saira Condensed',sans-serif;cursor:pointer}
+@media(max-width:760px){#watch .in,#town .in{grid-template-columns:1fr;justify-items:center}#watch .in>div:last-child{order:-1}}
+</style>
+<section id="watch"><div class="in">
+<div class="phone"><video id="v" src="img/play.mp4" poster="img/shot-150.jpg" muted loop playsinline preload="metadata" width="540" height="1052" aria-label="Gameplay: guns, a laser and lightning tear into a zombie horde while a boss approaches"></video><button class="pp" id="pp">Play</button></div>
+<div><h2>They come in hundreds</h2><p class="lead">Your guns fire on their own. You decide where the pain goes.</p>
+<ul><li><b>Take aim</b>Drag anywhere to turn every gun on one spot.</li><li><b>Blow up the road</b>Shoot the wrecked cars when a crowd gathers around them.</li><li><b>Call for help</b>Drop an airstrike, freeze the field, or patch the wall before it breaks.</li></ul></div>
+</div></section>
+
+<style>
+#walls{background:var(--hot);color:var(--ink)}#walls ol{list-style:none;margin:38px 0 0;padding:0;display:grid;gap:16px}
+#walls li{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:center}#walls li>div:last-child{height:96px;background:center bottom/auto 100% repeat-x;border-radius:6px}
+#walls span{font-size:18px;display:block;line-height:1.25}
+@media(max-width:760px){#walls li{grid-template-columns:1fr;gap:6px}#walls li>div:last-child{height:78px}}
+</style>
+<section id="walls"><div class="in"><h2>Start with planks. End with plasma.</h2><p class="lead">Every upgrade adds a gun mount and unlocks nastier weapons.</p><ol id="wl"></ol></div></section>
+
+<style>
+#heroes ul{list-style:none;padding:0;margin:38px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 34px}#heroes li{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}#heroes li img{width:96px;height:96px}#heroes li p{font-size:18px;line-height:1.3;color:#eadcf0}
+@media(max-width:960px){#heroes ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){#heroes ul{grid-template-columns:1fr;gap:20px}}
+</style>
+<section id="heroes"><div class="in"><h2>Six survivors who fight back</h2><p class="lead">Recruit them, train them, and put three on the wall.</p><ul id="hl"></ul></div></section>
+
+<style>
+#bosses{background:#5c8a2a;background:linear-gradient(#6b2747 0 calc(100% - 74px),#4a1a33 0)}#bl{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:34px}#bl figure{margin:0;flex:1 1 0;text-align:center}#bl img{height:clamp(120px,17vw,220px);width:auto;margin:0 auto}#bl figcaption{font-weight:700;font-size:20px;line-height:1.1;padding-top:16px;min-height:62px}
+@media(max-width:860px){#bl{overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start;margin-inline:-18px;padding-inline:18px}#bl figure{flex:0 0 62vw;scroll-snap-align:center}#bl img{height:190px}}
+</style>
+<section id="bosses" style="padding-bottom:20px"><div class="in"><h2>Then the big ones show up</h2><p class="lead">Five bosses across three zones, from the Dead Highway to Ground Zero.</p><div id="bl" tabindex="0" role="group" aria-label="Bosses"></div></div></section>
+
+<section id="town"><div class="in"><div class="phone"><img src="img/shot-town.jpg" alt="The town screen, with a town hall, factories, a hospital and a farm behind the wall" width="585" height="1140" loading="lazy"></div>
+<div><h2>Lose the wall, keep the town</h2><p class="lead">Every run brings supplies home, even the bad ones. Turn a few tents and wrecked cars into a fortified town, and come back stronger.</p></div></div></section>
+
+<style>#soon{background:var(--goo);color:#17240a;text-align:center}#soon img{width:112px;height:112px;border-radius:25px;margin:0 auto 20px}#soon .lead{margin-inline:auto}</style>
+<section id="soon"><div class="in"><img src="img/icon.png" alt="" width="256" height="256"><h2>In development for iPhone and Android</h2><p class="lead">Rotwall isn't in the app stores yet. This page will link to it when it is.</p></div></section>
+</div>
+
+<style>footer{background:var(--ink);padding:26px 0;font-size:18px}footer .in{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}footer a{display:inline-flex;min-height:44px;align-items:center}footer span{margin-right:auto}</style>
+<footer><div class="in"><span>Rotwall. Contains cartoon blood and gore.</span><a href="#">Home</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+$('wl').innerHTML=[['Wooden barricade',1,'Machine gun'],['Scrap metal wall',2,'Shotgun, flamethrower'],['Concrete barrier',3,'Grenades, rockets'],['Reinforced steel',5,'Tesla coil, laser'],['Laser fortress',7,'Plasma cannon']].map((w,i)=>`<li><div><h3>${w[0]}</h3><span>${w[1]} gun${w[1]>1?'s':''}. ${w[2]}</span></div><div style="background-image:url(img/wall${i+1}.png)"></div></li>`).join('');
+$('hl').innerHTML=[['jack','Jack, marine','Sends every gun into a rage.'],['sarah','Sarah, engineer','Raises a shield nothing gets through.'],['raven','Raven, sniper','Eight shots for the eight worst things out there.'],['scar','Scarlett, demolitions','Carries one very large bomb.'],['volt','Volt, scientist','Brings the lightning storm.'],['duke','Duke, mechanic','Launches a swarm of combat drones.']].map(h=>`<li><img src="img/h-${h[0]}.png" alt="" loading="lazy"><div><h3>${h[1]}</h3><p>${h[2]}</p></div></li>`).join('');
+$('bl').innerHTML=[['queen','The Screaming Queen'],['butch','The Butcher'],['plague','The Plague Carrier'],['colos','The Colossus'],['zero','Patient Zero']].map(b=>`<figure><img src="img/b-${b[0]}.png" alt="" loading="lazy"><figcaption>${b[1]}</figcaption></figure>`).join('');
+const v=$('v'),pp=$('pp'),lab=()=>pp.textContent=v.paused?'Play':'Pause';pp.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();v.onplay=v.onpause=lab;
+let user=false;pp.addEventListener('click',()=>user=true);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(e=>{if(user)return;e[0].isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.3});io.observe(v)}
+}</script>
+</body></html>
