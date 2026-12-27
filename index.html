@@ -4,7 +4,7 @@
 <meta name="description" content="Rotwall is a zombie wall-defense game for phones. Build the wall, arm it, and hold back the horde.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Saira+Stencil+One&display=swap">
+<style>@font-face{font-family:'Saira Condensed';font-weight:500;font-display:swap;src:url(fonts/saira-condensed-latin-500-normal.woff2)}@font-face{font-family:'Saira Condensed';font-weight:700;font-display:swap;src:url(fonts/saira-condensed-latin-700-normal.woff2)}@font-face{font-family:'Saira Stencil One';font-display:swap;src:url(fonts/saira-stencil-one-latin-400-normal.woff2)}</style>
 <style>
 :root{color-scheme:dark;--ink:#160c1c;--plum:#2a1b33;--mid:#402b4d;--bone:#f6ecd8;--hot:#ff6a2b;--goo:#a6f03c;--sun:#ffc270}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
@@ -70,11 +70,11 @@ a:focus-visible,button:focus-visible{outline:4px solid #fff;outline-offset:3px}[
 <div><h2>Lose the wall, keep the town</h2><p class="lead">Every run brings supplies home, even the bad ones. Turn a few tents and wrecked cars into a fortified town, and come back stronger.</p></div></div></section>
 
 <style>#soon{background:var(--goo);color:#17240a;text-align:center}#soon img{width:112px;height:112px;border-radius:25px;margin:0 auto 20px}#soon .lead{margin-inline:auto}</style>
-<section id="soon"><div class="in"><img src="img/icon.png" alt="" width="256" height="256"><h2>In development for iPhone and Android</h2><p class="lead">Rotwall isn't in the app stores yet. This page will link to it when it is.</p></div></section>
+<section id="soon"><div class="in"><img src="img/icon.png" alt="" width="256" height="256"><h2>Coming soon to iPhone</h2><p class="lead">Rotwall isn't on the App Store yet. This page will link to it when it is.</p></div></section>
 </div>
 
 <style>footer{background:var(--ink);padding:26px 0;font-size:18px}footer .in{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}footer a{display:inline-flex;min-height:44px;align-items:center}footer span{margin-right:auto}</style>
-<footer><div class="in"><span>Rotwall. Contains cartoon blood and gore.</span><a href="#">Home</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a></div></footer>
+<footer><div class="in"><span>Rotwall. Contains cartoon blood and gore.</span><a href="#">Home</a><a href="./support.html">Support</a><a href="./privacy.html">Privacy</a></div></footer>
 <script>{
 const $=i=>document.getElementById(i);
 $('wl').innerHTML=[['Wooden barricade',1,'Machine gun'],['Scrap metal wall',2,'Shotgun, flamethrower'],['Concrete barrier',3,'Grenades, rockets'],['Reinforced steel',5,'Tesla coil, laser'],['Laser fortress',7,'Plasma cannon']].map((w,i)=>`<li><div><h3>${w[0]}</h3><span>${w[1]} gun${w[1]>1?'s':''}. ${w[2]}</span></div><div style="background-image:url(img/wall${i+1}.png)"></div></li>`).join('');
